@@ -38,4 +38,3 @@ Process:
       pkgname: '%NAME%-%ARCH%-%version%'
       scripts: scripts
       version: '%version%'
-

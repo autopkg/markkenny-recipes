@@ -31,9 +31,7 @@ Process:
   - Processor: CodeSignatureVerifier
     Arguments:
       input_path: '%pathname%'
-      expected_authority_names: 
+      expected_authority_names:
       - 'Developer ID Installer: Microsoft Corporation (UBF8T346G9)'
       - Developer ID Certification Authority
       - Apple Root CA
-
-

@@ -3,4 +3,4 @@ Building on [DataJars DotNEt download recipes](https://github.com/autopkg/dataJA
 
 
 # The Main One!
-Once I got my head around the options, then I could pull together a single download and PKG recipe that can be dialed in with your override. Testing now with 11! 
+Once I got my head around the options, then I could pull together a single download and PKG recipe that can be dialed in with your override. Testing now with 11!
