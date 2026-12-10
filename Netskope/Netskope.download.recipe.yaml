@@ -1,0 +1,23 @@
+Description: Downloads the Netskope Client PKG from a tenant or custom URL supplied via an override.
+Identifier: com.github.markkenny.autopkg.download.netskope
+MinimumVersion: "2.3"
+
+Input:
+  NAME: Netskope
+  DOWNLOAD_URL: https://download-yourtenant.goskope.com/dlr/mac/get
+
+Process:
+  - Processor: URLDownloader
+    Arguments:
+      url: "%DOWNLOAD_URL%"
+      filename: "%NAME%.pkg"
+
+  - Processor: EndOfCheckPhase
+
+  - Processor: CodeSignatureVerifier
+    Arguments:
+      input_path: "%pathname%"
+      expected_authority_names:
+        - "Developer ID Installer: netSkope, Inc. (24W52P9M7W)"
+        - "Developer ID Certification Authority"
+        - "Apple Root CA"
