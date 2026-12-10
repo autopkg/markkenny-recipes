@@ -1,0 +1,58 @@
+Description: 2026 12 10 MK
+Identifier: com.markkenny.autopkg.netskope-latest
+
+Input:
+  NAME: Netskope
+  DOWNLOAD_URL: https://my-secret-site.com/dlr/mac/get
+  TAG: LATEST
+  JSS_INVENTORY_NAME: Netskope Client.app
+  PKG_CATEGORY: zInstallers
+  PKG_CLEANUP_NAME: '%NAME%_%TAG%_'
+  GROUP_NAME: '%NAME% %TAG% - Outdated AutoPKG'
+  GROUP_TEMPLATE: SmartGroup-Outdated-Netskope.xml
+  REPLACE_GROUP: 'True'
+  UPDATE_PREDICATE: 'pkg_uploaded == False'
+
+
+MinimumVersion: '2.3'
+
+ParentRecipe: com.github.markkenny.autopkg.pkg.netskope
+ParentRecipeTrustInfo:
+  non_core_processors: {}
+  parent_recipes:
+    com.github.markkenny.autopkg.download.netskope:
+    com.github.markkenny.autopkg.pkg.netskope:
+
+Process:
+- Processor: io.github.hjuutilainen.VirusTotalAnalyzer/VirusTotalAnalyzer
+
+- Processor: com.github.haircut.processors/DatetimeOutputter
+  Arguments:
+    datetime_format: "%Y-%m-%d %H:%M:%S"
+    use_utc: True
+
+- Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
+  Arguments:
+    pkg_category: '%PKG_CATEGORY%'
+    pkg_path: '%pkg_path%'
+    pkg_notes: 'Uploaded via AutoPkg %datetime%'
+
+- Processor: StopProcessingIf
+  Arguments:
+   predicate: '%UPDATE_PREDICATE%'
+
+- Processor: com.github.grahampugh.recipes.commonprocessors/VersionRegexGenerator
+  Arguments:
+    version: '%version%'
+
+- Processor: com.github.grahampugh.jamf-upload.processors/JamfComputerGroupUploader
+  Arguments:
+    computergroup_name: "%GROUP_NAME%"
+    computergroup_template: "%GROUP_TEMPLATE%"
+    replace_group: "%REPLACE_GROUP%"
+
+- Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageCleaner
+  Arguments:
+    versions_to_keep: 3
+    pkg_name_match: "%PKG_CLEANUP_NAME%"
+
